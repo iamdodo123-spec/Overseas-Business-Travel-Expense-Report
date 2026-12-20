@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>豐源記帳士事務所｜國外出差旅費報告表</title>
+<style>
+  :root{--brand:#6d5a4c;--ink:#222;--muted:#77706a;--cream:#f9f9f4;--line:#c9c6bd;--head:#f3f2ec;--warn:#a4471f}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;font-size:14px;color:var(--ink);background:var(--cream);line-height:1.55}
+  .bar,.paper,.extra{max-width:1180px;margin:16px auto;padding:0 16px}
+  .bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .btn{font:inherit;font-weight:600;border-radius:999px;padding:8px 20px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);text-decoration:none}
+  .btn.primary,.btn.on{background:var(--brand);border-color:var(--brand);color:#fff}
+  .btn.small{padding:4px 14px;font-size:13px}
+  .paper{background:#fff;border:1px solid #e5e3da;border-radius:12px;padding:28px 30px}
+  input,select,textarea{font:inherit;font-size:13px;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:5px 6px;background:#fff;width:100%;min-width:0}
+  textarea{resize:none;overflow:hidden;display:block}
+  input[type=checkbox]{width:auto;margin-right:6px}
+  input[readonly]{background:var(--head)}
+  ::placeholder{color:#a9a59d}
+  .company{border:0;border-bottom:1px solid var(--line);border-radius:0;text-align:center;font-size:19px;font-weight:700}
+  h1{text-align:center;font-size:25px;letter-spacing:8px;margin:8px 0}
+  h2{font-size:15px;margin:20px 0 8px;border-left:4px solid var(--brand);padding-left:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:30px}
+  .meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .meta label{display:flex;gap:6px;align-items:center;white-space:nowrap}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .grid label,.full{display:block;font-size:12.5px;color:var(--muted)}
+  .full{margin-top:10px}
+  .hint{font-size:12px;color:var(--muted);margin:0 0 6px}
+  .scroll{overflow-x:auto}
+  table{width:100%;border-collapse:collapse}
+  th,td{border:1px solid var(--line);padding:3px 4px;vertical-align:middle}
+  th{background:var(--head);font-weight:600;font-size:12.5px}
+  .n{text-align:right;white-space:nowrap}
+  .x{border:0;background:none;color:var(--warn);font-size:18px;cursor:pointer}
+  .total td{background:var(--head);font-weight:700}
+  .checks{display:grid;grid-template-columns:1fr 1fr;gap:3px 20px}
+  .rules{font-size:12px;margin:0;padding-left:18px}
+  .sign{margin-top:18px;table-layout:fixed}
+  .sign td{height:62px}
+  .foot{text-align:right;font-size:12px;color:var(--muted);margin:8px 0 0}
+  .warn{color:var(--warn);font-size:13px;margin-top:8px}
+  .thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .thumbs figure{margin:0;text-align:center}
+  .thumbs img{height:90px;border:1px solid var(--line);display:block}
+  #attach{display:none}
+  @media(max-width:700px){.grid{grid-template-columns:1fr 1fr}.checks{grid-template-columns:1fr}.paper{padding:16px}}
+
+  @media print{
+    @page{size:A4;margin:8mm}
+    body{background:#fff;font-size:10px;line-height:1.3;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .bar,.extra,.noprint,.warn{display:none!important}
+    .paper{border:0;padding:0;margin:0;max-width:none}
+    .scroll{overflow:visible}
+    table{min-width:0!important;table-layout:fixed}
+    input,select,textarea{border:0;border-radius:0;padding:0 1px;background:transparent!important;font-size:9px!important;appearance:none}
+    input::-webkit-calendar-picker-indicator,input::-webkit-inner-spin-button{display:none}
+    ::placeholder{color:transparent}
+    #cost input::placeholder{color:#000}
+    input[type=date].empty::-webkit-datetime-edit{opacity:0}
+    input[type=checkbox]{appearance:auto}
+    .company{font-size:16px!important;border-bottom:1px solid #999}
+    h1{font-size:17px;margin:2px 0}
+    h2{margin:6px 0 3px;min-height:0;font-size:11.5px}
+    .hint{font-size:9px;margin-bottom:2px}
+    .grid{grid-template-columns:repeat(4,1fr);gap:3px 6px}
+    .grid label,.full{font-size:9.5px}
+    .grid input,.full input{border-bottom:1px solid #999;min-height:14px}
+    .full{margin-top:3px}
+    th,td{padding:1px 2px;border-color:#555;overflow:hidden;word-break:break-all}
+    th,.rules{font-size:9px}
+    .sign{margin-top:6px}.sign td{height:38px}
+    tr,.sign,.keep{break-inside:avoid}
+    #attach{display:block}
+    #attach div{break-before:page;text-align:center}
+    #attach img{max-width:100%;max-height:255mm}
+  }
+</style>
+</head>
+<body>
+<div class="bar">
+  <a class="btn" href="index.html">國內版</a><span class="btn on">國外版</span>
+  <button class="btn primary" id="print">列印／另存 PDF</button>
+  <button class="btn" id="demo">載入範例</button>
+  <button class="btn" id="clear">清空</button>
+  <span class="hint">內容只留在這個分頁，關閉分頁就清除。多人一起出差可合併填一張，費用列的「人員」寫名字即可。</span>
+</div>
+
+<div class="bar" style="display:block;background:#fff;border:2px solid var(--brand);border-radius:12px;max-width:1148px;padding:12px 18px">
+  <b>填表前先看：</b>
+  <ol style="margin:4px 0 0;padding-left:22px">
+    <li><b>出差起訖日</b>和<b>逐日行程</b>請一定要填。</li>
+    <li>金額、數字類欄位可以先空著，附上機票、住宿等憑證（刷卡或結匯紀錄也一起附上），本事務所會協助您填寫完成。</li>
+  </ol>
+</div>
+
+<div class="paper">
+  <input class="company" id="company" placeholder="（公司全銜）">
+  <h1>國外出差旅費報告表</h1>
+  <div class="meta">
+    <label>表單編號：<input id="no" style="width:150px"></label>
+    <label>統一編號：<input id="taxid" maxlength="8" inputmode="numeric" style="width:100px"></label>
+    <label>填表日期：<input type="date" id="apply" style="width:140px"></label>
+    <label>附件：<input type="number" min="0" id="pages" style="width:60px">張</label>
+  </div>
+
+  <h2>一、基本資訊</h2>
+  <div class="grid">
+    <label>申請人姓名<input id="person"></label>
+    <label>職稱<input id="job"></label>
+    <label>所屬部門<input id="dept"></label>
+    <label>護照號碼（選填）<input id="passport"></label>
+    <label>出差起日<input type="date" id="from"></label>
+    <label>出差迄日<input type="date" id="to"></label>
+    <label>出差天數<input id="days" readonly></label>
+    <label>出差地點（國家／城市）<input id="place"></label>
+  </div>
+  <label class="full">同行人員（姓名／職稱）<input id="mates"></label>
+  <label class="full">撥款資訊（銀行／分行／帳號，選填）<input id="bank"></label>
+  <label class="full">出差事由／任務說明<textarea id="purpose" rows="2"></textarea></label>
+
+  <h2><span>二、逐日行程紀錄<span style="font-weight:400;font-size:.9em">（這裡一定要逐日填寫內容）</span></span>
+    <span class="noprint"><button class="btn small" id="fill">依起訖日帶出</button> <button class="btn small" id="addDay">＋ 新增行程列</button></span></h2>
+  <p class="hint">查核準則第 74 條：出差報告單要詳載逐日前往地點、訪洽對象及內容，未能提出者不予認定。日期以當地日期計。膳雜費按日支五成列報，日支數額查行政院「生活費日支數額表」（115 年 1 月 1 日起適用）：<a href="https://ws.dgbas.gov.tw/001/Upload/461/relfile/10693/235615/25-%E4%B8%AD%E5%A4%AE%E6%94%BF%E5%BA%9C%E5%90%84%E6%A9%9F%E9%97%9C%E6%B4%BE%E8%B5%B4%E5%9C%8B%E5%A4%96%E5%90%84%E5%9C%B0%E5%8D%80%E5%87%BA%E5%B7%AE%E4%BA%BA%E5%93%A1%E7%94%9F%E6%B4%BB%E8%B2%BB%E6%97%A5%E6%94%AF%E6%95%B8%E9%A1%8D%E8%A1%A8.pdf" target="_blank" rel="noopener">國外各地區</a>、<a href="https://law.dgbas.gov.tw/LawContent.aspx?id=GL000696" target="_blank" rel="noopener">大陸、香港、澳門</a>。</p>
+  <div class="scroll"><table id="work" style="min-width:700px">
+    <colgroup><col style="width:15%"><col style="width:17%"><col style="width:25%"><col><col class="noprint" style="width:30px"></colgroup>
+    <thead><tr><th>日期</th><th>前往地點／城市</th><th>訪洽對象（公司／人員）</th><th>訪洽／洽談內容</th><th class="noprint"></th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+
+  <h2>三、費用明細
+    <span class="noprint"><button class="btn small" id="addCost">＋ 新增報支細目</button></span></h2>
+  <div class="grid" style="margin-bottom:8px">
+    <label>美元匯率（1 美元＝台幣）<input type="number" min="0" step="any" id="usd"></label>
+  </div>
+  <div class="scroll"><table id="cost" style="min-width:920px">
+    <colgroup><col style="width:12%"><col style="width:13%"><col style="width:9%"><col><col style="width:8%"><col style="width:11%"><col style="width:7%"><col style="width:10%"><col style="width:10%"><col class="noprint" style="width:30px"></colgroup>
+    <thead><tr><th>日期</th><th>報支項目</th><th>人員</th><th>內容說明</th><th>幣別</th><th>原幣金額</th><th>匯率</th><th>新臺幣</th><th>備註</th><th class="noprint"></th></tr></thead>
+    <tbody></tbody>
+    <tbody><tr class="total"><td colspan="7" class="n">明細小計（新臺幣）</td><td class="n" id="sum"></td><td></td><td class="noprint"></td></tr></tbody>
+  </table></div>
+  <p class="hint"><a class="noprint" href="https://rate.bot.com.tw/xrt/history?Lang=zh-TW" target="_blank" rel="noopener">查詢臺灣銀行歷史匯率</a></p>
+
+  <div class="keep">
+  <div class="grid">
+    <label>總計申請金額<input id="total" readonly></label>
+    <label>扣除已預借款<input type="number" min="0" id="advance"></label>
+    <label>借款日<input type="date" id="advanceDate"></label>
+    <label><span id="settleLabel">應付（退）員工金額</span><input id="settle" readonly></label>
+  </div>
+  <p style="margin:6px 0 0"><b id="cn"></b></p>
+  </div>
+  <div class="warn" id="warn"></div>
+
+  <h2>四、附記</h2>
+  <textarea id="memo" rows="2" placeholder="本次出差執行成果、重要決議及後續追蹤事項"></textarea>
+
+  <div class="keep">
+  <h2>五、報支國外旅費應檢附之單據說明</h2>
+  <ol class="rules">
+    <li>機票：①行程（票根或電子機票）②出國事實（登機證含電子登機證、護照影本等）③支付票款（購票證明單、旅行業代收轉付收據等）。①②可用航空公司搭機證明代替。</li>
+    <li>住宿費：公司訂有宿費檢據核實報銷辦法者，依單據核實認定。</li>
+    <li>膳雜費：按生活費日支數額的五成列支，限額內免外來憑證，超過部分屬員工薪資所得。</li>
+    <li>手續費（護照、簽證、預防針、結匯等）、保險費、行政費（報名、郵電、翻譯、運費等）：檢附原始單據（比照國外出差旅費報支要點）。</li>
+    <li>匯率（比照國外出差旅費報支要點）：出差日前 15 天至返國日有結匯美元者，用結匯水單匯率；沒有匯率證明者，用出差日前一日（逢假日往前推）臺灣銀行「賣出現金美元」參考匯價；信用卡支付可用結算匯率。</li>
+  </ol>
+  </div>
+
+  <div class="keep">
+  <h2>六、應附文件自我檢核</h2>
+  <p class="hint">出差報告單和支出憑證是基本。下列資料不是每次都會有，手邊有的請一併附上：越能看出「這趟去辦什麼公事、見了誰、有什麼結果」，說服力越高，查核時也越容易被認定。</p>
+  <div class="checks" id="checks"></div>
+  <table class="sign"><tr><th>核准</th><th>會計</th><th>覆核</th><th>出納</th><th>登帳</th><th>出差人</th></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr></table>
+  <p class="foot">豐源記帳士事務所 製表</p>
+  </div>
+</div>
+
+<div class="extra">
+  <p class="hint">本表按「宿費核實報銷」設計（查核準則第 74 條），系統不會檢查膳雜費有沒有超限，收件後請核對。客戶公司要有書面的核實報銷辦法才適用。手續費等項目分類與匯率算法比照行政院「國外出差旅費報支要點」（114 年 5 月 13 日修正版）；匯率等細節用在公司帳上是類推，個案有疑問請先確認。</p>
+  <b>憑證圖片（選用）</b>：會接在報告表後面另頁列印。只收圖片，PDF 請另外印。
+  <input type="file" id="files" accept="image/*" multiple>
+  <div class="thumbs" id="thumbs"></div>
+</div>
+<div id="attach"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const KEY='trip-foreign';
+const num=v=>Math.max(0,parseFloat(v)||0);
+const money=n=>Math.round(n).toLocaleString('en-US');
+let images=[];
+
+const ITEMS=['機票費','長途交通費','住宿費','膳雜費','手續費','保險費','行政費','其他'];
+const CURS=['TWD','USD','JPY','CNY','HKD','EUR','KRW','GBP','AUD','CAD','SGD','CHF','THB','VND','MYR','PHP','IDR','NZD'];
+const CHECKS=['機票票根或電子機票','登機證（含電子登機證）','護照影本（含出入境章）','購票證明單或代收轉付收據','住宿發票或收據','長途交通費單據','手續費、保險費、行政費單據','匯率證明（結匯水單、信用卡帳單）','邀請函、會議或展覽通知','往來 Email、訊息紀錄','拜訪紀錄、簽到表、名片','合約、訂單、報價單、現場照片'];
+$('checks').innerHTML=CHECKS.map((t,i)=>`<label><input type="checkbox" id="c${i}">${t}</label>`).join('');
+
+const opt=list=>list.map(v=>Array.isArray(v)?`<option value="${v[0]}">${v[1]}</option>`:`<option>${v}</option>`).join('');
+const del='<td class="noprint"><button class="x" title="刪除">×</button></td>';
+function makeRow(table,html,v){
+  const tr=document.createElement('tr');tr.innerHTML=html+del;
+  tr.querySelectorAll('input,select,textarea').forEach((e,i)=>{if(v[i]!==undefined)e.value=v[i]});
+  tr.querySelector('.x').onclick=()=>{tr.remove();calc()};
+  $(table).tBodies[0].appendChild(tr);
+}
+const area=p=>`<td><textarea rows="1" placeholder="${p}"></textarea></td>`;
+const addDay=(v=[])=>makeRow('work','<td><input type="date"></td>'+area('國家／城市')+area('公司名稱、職稱姓名')+area('洽談事項、結果、取得文件'),v);
+// 欄位順序：日期、項目、人員、說明、幣別、原幣、匯率、備註
+const addCost=(v=[])=>makeRow('cost',`<td><input type="date"></td><td><select>${opt(ITEMS)}</select></td><td><input></td>`+area('')+
+  `<td><select>${opt(CURS)}</select></td><td><input type="number" min="0" step="any"></td><td><input type="number" min="0" step="any"></td><td class="n"></td>`+area(''),v);
+const values=id=>[...$(id).tBodies[0].rows].map(r=>[...r.querySelectorAll('input,select,textarea')].map(e=>e.value));
+
+const addDate=(s,i)=>new Date(+new Date(s)+i*864e5).toISOString().slice(0,10);
+function tripDays(){const a=new Date($('from').value),b=new Date($('to').value);return a<=b?Math.round((b-a)/864e5)+1:0}
+const CN='零壹貳參肆伍陸柒捌玖';
+function chinese(n){
+  n=Math.round(n);if(!n)return '零元整';
+  const four=x=>{let s='',zero=false;[1000,100,10,1].forEach((u,i)=>{const d=Math.floor(x/u)%10;
+    if(d){if(zero)s+='零';zero=false;s+=CN[d]+['仟','佰','拾',''][i]}else if(s)zero=true});return s};
+  const yi=Math.floor(n/1e8),wan=Math.floor(n/1e4)%1e4,rest=n%1e4;
+  let s=yi?four(yi)+'億':'';
+  if(wan)s+=(yi&&wan<1000?'零':'')+four(wan)+'萬';
+  if(rest)s+=(s&&(rest<1000||!wan)?'零':'')+four(rest);
+  return s+'元整';
+}
+
+function calc(){
+  const days=tripDays(),usd=num($('usd').value);
+  $('days').value=days?`${days} 天`:'';
+  const warns=new Set();
+
+  const filled=new Set(values('work').filter(r=>(r[2]+r[3]).trim()).map(r=>r[0]));
+
+  let total=0;
+  [...$('cost').tBodies[0].rows].forEach(tr=>{
+    const [,,,,cur,amt,rate]=[...tr.querySelectorAll('input,select,textarea')];
+    rate.placeholder=cur.value==='TWD'?'1':cur.value==='USD'?(usd||''):'';
+    const r=cur.value==='TWD'?(num(rate.value)||1):(num(rate.value)||(cur.value==='USD'?usd:0));
+    const twd=Math.round(num(amt.value)*r);
+    total+=twd;tr.cells[7].textContent=twd?money(twd):'';
+    if(num(amt.value)&&!r)warns.add(`${cur.value} 的列還沒填匯率，沒有算進合計`);
+  });
+
+  $('sum').textContent=$('total').value=total?money(total):'';
+  const adv=num($('advance').value),diff=total-adv;
+  $('settleLabel').textContent=diff<0?'應退回公司金額':'應付員工金額';
+  $('settle').value=total||adv?money(Math.abs(diff)):'';
+  $('cn').textContent=total?'合計大寫：新臺幣 '+chinese(total):'';
+  if($('from').value&&$('to').value&&!days)warns.add('出差迄日早於起日');
+  if(days&&total){
+    const miss=[];
+    for(let i=0;i<Math.min(days,90);i++){const d=addDate($('from').value,i);if(!filled.has(d))miss.push(d)}
+    if(miss.length)warns.add(`還沒寫訪洽紀錄：${miss.join('、')}`);
+  }
+  $('warn').innerHTML=[...warns].map(w=>`<div>⚠ ${w}</div>`).join('');
+  document.querySelectorAll('input[type=date]').forEach(e=>e.classList.toggle('empty',!e.value));
+  grow();save();
+}
+function grow(){document.querySelectorAll('textarea').forEach(t=>{t.style.height='auto';t.style.height=t.scrollHeight+2+'px'})}
+
+const fields=()=>[...document.querySelectorAll('.paper input[id],.paper textarea[id]')].filter(e=>!e.readOnly);
+function data(){
+  const f={};fields().forEach(e=>f[e.id]=e.type==='checkbox'?e.checked:e.value);
+  return {f,work:values('work'),cost:values('cost')};
+}
+function load(d={}){
+  fields().forEach(e=>{if(e.type==='checkbox')e.checked=!!d.f?.[e.id];else e.value=d.f?.[e.id]??''});
+  $('work').tBodies[0].innerHTML='';$('cost').tBodies[0].innerHTML='';
+  (d.work?.length?d.work:[[],[],[]]).forEach(addDay);
+  (d.cost?.length?d.cost:[['','機票費'],['','住宿費'],['','膳雜費']]).forEach(addCost);
+  calc();
+}
+function save(){try{sessionStorage.setItem(KEY,JSON.stringify(data()))}catch(e){}}
+const hasContent=()=>fields().some(e=>e.type==='checkbox'?e.checked:e.value)||values('cost').some(r=>r[5])||values('work').some(r=>r[0]||r[2]);
+
+$('addDay').onclick=()=>{addDay();calc()};
+$('addCost').onclick=()=>{addCost();calc()};
+$('fill').onclick=()=>{
+  const n=tripDays();
+  if(!n||n>90){alert('請先填出差起日和迄日（最多 90 天）');return}
+  [...$('work').tBodies[0].rows].forEach(r=>{if([...r.querySelectorAll('input,textarea,select')].every(e=>!e.value))r.remove()});
+  const have=new Set(values('work').map(r=>r[0]));
+  for(let i=0;i<n;i++){const d=addDate($('from').value,i);if(!have.has(d))addDay([d])}
+  calc();
+};
+$('clear').onclick=()=>{if(confirm('確定清空目前填的內容嗎？')){images=[];showImages();load()}};
+$('demo').onclick=()=>{
+  if(hasContent()&&!confirm('會蓋掉目前填的內容，確定嗎？'))return;
+  // 匯率 32 是示範數字；膳雜費 149＝東京日支 299 的五成
+  load({f:{company:'豐源有限公司',taxid:'00000000',no:'TR-20261113-001',apply:'2026-11-13',person:'王小明',job:'業務專員',dept:'業務部',
+      from:'2026-11-10',to:'2026-11-12',place:'日本／東京',purpose:'參加東京食品展並拜訪日本代理商（範例金額與匯率僅供示範）',usd:'32',advance:'30000',pages:'6',memo:'取得代理商合作意向書 1 份。',c0:true,c1:true},
+    work:[['2026-11-10','東京','乙商事株式會社 佐藤部長','洽談代理條件'],['2026-11-11','東京','東京食品展主辦單位','參展、蒐集供應商名片'],['2026-11-12','東京→台北','乙商事株式會社 佐藤部長','確認合作意向後返國']],
+    cost:[['2026-11-10','機票費','','台北↔東京來回','TWD','15000','',''],['2026-11-10','住宿費','','東京飯店','USD','180','',''],['2026-11-10','膳雜費','','','USD','149','',''],['2026-11-11','住宿費','','東京飯店','USD','180','',''],['2026-11-11','膳雜費','','','USD','149','',''],['2026-11-12','膳雜費','','返國當日','USD','80','','']]});
+};
+function showImages(){
+  $('thumbs').innerHTML=images.map((s,i)=>`<figure><img src="${s}" alt="憑證 ${i+1}"><button class="x" data-i="${i}">×</button></figure>`).join('');
+  $('attach').innerHTML=images.map(s=>`<div><img src="${s}" alt=""></div>`).join('');
+}
+$('thumbs').onclick=e=>{if(e.target.dataset.i!==undefined){images.splice(+e.target.dataset.i,1);showImages()}};
+$('files').onchange=async e=>{
+  for(const f of [...e.target.files]){
+    if(!f.type.startsWith('image/'))continue;
+    images.push(await new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(r.result);r.readAsDataURL(f)}));
+  }
+  e.target.value='';showImages();
+};
+document.querySelector('.paper').addEventListener('input',calc);
+document.querySelector('.paper').addEventListener('change',calc);
+window.addEventListener('beforeprint',grow);
+$('print').onclick=()=>window.print();
+let saved;try{saved=JSON.parse(sessionStorage.getItem(KEY))}catch(e){}
+load(saved||{});
+</script>
+</body>
+</html>
